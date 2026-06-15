@@ -1,62 +1,123 @@
-# KantoFlix 👋
+# KantoFlix
 
-Basic React Native (Expo) app for browsing movies.
+## Overview
+KantoFlix is a premium, cinema-themed React Native mobile application designed to be your personal movie companion. It solves the problem of deciding what to watch by providing an intuitive, beautifully designed interface to browse, search, and discover movies using real-time data from the TMDB API. Built for movie enthusiasts, it offers a seamless catalog browsing experience on both iOS and Android platforms.
 
-## Requirements checklist
+## Live Demo
+Not yet deployed
 
-- Two interconnected screens (Movies + Discover + Detail)
-- Global state management (`store/movie-context.tsx`)
-- Data from an open REST API (TMDB)
+## Screenshots
+![Login Screen](./screenshots/login.png)
+![Home Page](./screenshots/home.png)
+![Discover Page](./screenshots/discover.png)
+![Movie Details](./screenshots/details.png)
 
-## Get started
+*(Add your screenshots to a /screenshots folder in the root)*
 
-1. Install dependencies
+## Features
 
+### Authentication Flow (UI only)
+- **Login Screen:** Clean email/password login interface.
+- **Social Login:** Placeholders for Facebook and Google sign-in.
+- **Sign Up Form:** Interactive bottom sheet modal for new account creation.
+
+### Home Dashboard (`/(tabs)/index`)
+- **Dynamic Greetings:** Changes based on the time of day.
+- **Smart Search:** Filter movies instantly by title, overview, or genre.
+- **Category Tabs:** Quickly switch between All, Now Playing, Popular, Top Rated, and Upcoming movies.
+- **Movie Grid:** 2-column layout displaying movie posters, release years, genres, and content ratings.
+- **Pull-to-Refresh:** Easily reload the latest movie data.
+
+### Discover Screen (`/(tabs)/explore`)
+- **Category Cards:** Visually distinct cards to browse specific movie genres/categories.
+- **Trending Section:** Horizontal scrolling list of featured movies with backdrop images.
+- **Filtered List:** Vertical list of movies for the selected category with detailed metadata.
+
+### Movie Details (`/movie/[id]`)
+- **Immersive Hero Header:** Displays movie backdrop image with a sleek gradient overlay.
+- **Detailed Metadata:** Shows release date, category, content rating, and genres.
+- **Synopsis:** Full movie overview text.
+- **Trailers:** Deep link integration to search and watch the official trailer on YouTube.
+- **Apple TV Link:** Opens the movie on Apple TV if a store URL is available.
+
+### Data & State Management
+- **TMDB Integration:** Fetches real-time movie data from the TMDB API.
+- **Local Fallback:** Automatically falls back to a curated local dataset (`data/movies.ts`) if the TMDB API key is missing or invalid.
+- **Global State:** Uses React Context and `useReducer` to manage loading, error, and filtering states globally.
+
+## Tech Stack
+
+| Category       | Technology |
+|----------------|------------|
+| Frontend       | React Native (0.81.5), React (19.1.0) |
+| Framework      | Expo (~54.0.33) |
+| Navigation     | Expo Router (~6.0.23), React Navigation |
+| Styling        | React Native StyleSheet (Custom dark cinema theme) |
+| Animation      | React Native Animated, Reanimated |
+| Build Tool     | Expo CLI / TypeScript |
+| Deployment     | EAS (Expo Application Services) |
+
+## Project Structure
+
+```text
+c:\AppAPK_Johnray/
+├── app/                  # Main application routes (Expo Router)
+│   ├── (tabs)/           # Bottom tab screens (Home, Discover)
+│   ├── movie/            # Dynamic routes for movie details
+│   ├── _layout.tsx       # Root layout and navigation config
+│   ├── login.tsx         # Authentication screen
+│   └── welcome.tsx       # Initial onboarding/welcome screen
+├── assets/               # Static assets (images, fonts)
+├── components/           # Reusable UI components
+├── constants/            # App constants (Colors, API keys)
+├── data/                 # Local fallback movie data
+├── hooks/                # Custom React hooks
+├── store/                # Global state management (MovieContext)
+├── types/                # TypeScript type definitions
+└── utils/                # Helper functions
+```
+
+## Database Schema
+*This project does not currently use a local database. It relies on the TMDB API for data and a local TypeScript file (`data/movies.ts`) as a fallback.*
+
+## Local Setup Instructions
+
+### Prerequisites
+- Node.js
+- npm (Node Package Manager)
+- Expo Go app on your physical device, or an iOS Simulator / Android Emulator installed.
+
+### Installation Steps
+1. Clone the repository to your local machine.
+2. Navigate to the project directory and install dependencies:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+3. Open `constants/api-keys.ts` and replace the placeholder with your actual TMDB API Key. (If you skip this, the app will use the local fallback data).
+4. Start the Expo development server:
    ```bash
-   npx expo start
+   npm start
    ```
+5. Press `a` to open the app in an Android emulator, `i` to open in an iOS simulator, or scan the QR code with the Expo Go app on your phone.
 
-## Build APK (EAS)
-
-```bash
-npx eas-cli@latest build --platform android --profile preview
+### Environment Variables
+This project stores API keys in a constant file instead of an `.env` file. You will need to update `constants/api-keys.ts` (if it exists) to include your TMDB key:
+```typescript
+export const TMDB_API_KEY = "YOUR_TMDB_API_KEY_HERE";
 ```
 
-In the output, you'll find options to open the app in a
+## Deployment
+The project is configured to be deployed using EAS (Expo Application Services), as indicated by the `eas.json` file. 
+To build and deploy the application:
+1. Install the EAS CLI: `npm install -g eas-cli`
+2. Log in to your Expo account: `eas login`
+3. Configure the project: `eas build:configure`
+4. Build the app for your target platform (e.g., Android or iOS): `eas build --profile preview`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Author
+Dexter Balbuena
+3rd Year IT Student — FSUU University
+Open to freelance: Full-Stack · UI/UX · AI Projects
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## License
+MIT License
